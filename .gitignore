@@ -1,0 +1,21 @@
+# Environment variables
+.env
+
+# Database
+db.sqlite3
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Media/uploads
+resumes/
+media/
+
+# IDE/System
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store

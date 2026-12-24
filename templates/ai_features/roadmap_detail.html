@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ roadmap.get_goal_display }} Roadmap</h2>
+    <div class="progress mb-4">
+        <div class="progress-bar bg-success" style="width: {{ progress }}%">{{ progress }}%</div>
+    </div>
+    
+    {% for phase, tasks in roadmap.roadmap_data.items %}
+    <div class="card mb-3 p-3">
+        <h5>{{ phase }}</h5>
+        {% for task in tasks %}
+        <form method="post" class="d-flex align-items-center mb-1">
+            {% csrf_token %}
+            <input type="hidden" name="phase" value="{{ phase }}">
+            <input type="hidden" name="task_idx" value="{{ forloop.counter0 }}">
+            <button type="submit" class="btn btn-sm {% if task.completed %}btn-success{% else %}btn-outline-secondary{% endif %} me-2">
+                {% if task.completed %}✓{% else %}○{% endif %}
+            </button>
+            <span class="{% if task.completed %}text-decoration-line-through text-muted{% endif %}">{{ task.task }}</span>
+        </form>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

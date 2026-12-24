@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card p-4 col-md-8 mx-auto">
+        <h2 class="mb-3">Interview Session: {{ session.get_role_display }}</h2>
+        <p class="text-muted">Type: {{ session.get_interview_type_display }} | Difficulty: {{ session.get_difficulty_display }}</p>
+        
+        <hr>
+        
+        {% for q in questions %}
+        <div class="mb-4 p-3 border rounded {% if q.user_answer %}bg-light{% endif %}">
+            <h5>Question {{ forloop.counter }}</h5>
+            <p>{{ q.question_text }}</p>
+            
+            {% if q.user_answer %}
+                <p><strong>Your Answer:</strong> {{ q.user_answer }}</p>
+                {% if q.score is not None %}
+                    <div class="alert alert-info">
+                        <strong>Score:</strong> {{ q.score }}/100<br>
+                        <strong>Feedback:</strong> {{ q.feedback }}
+                    </div>
+                {% else %}
+                    <div class="alert alert-warning">
+                        Evaluation currently unavailable.
+                    </div>
+                {% endif %}
+            {% else %}
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="question_id" value="{{ q.id }}">
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-sm btn-primary">Submit Answer</button>
+                </form>
+            {% endif %}
+        </div>
+        {% endfor %}
+        
+        {% if session.is_completed %}
+            <div class="alert alert-success">Interview Completed!</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

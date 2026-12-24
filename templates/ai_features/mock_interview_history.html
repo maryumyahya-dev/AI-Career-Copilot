@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Mock Interview History</h2>
+        <a href="{% url 'ai_features:mock_interview_start' %}" class="btn btn-primary">Start New Interview</a>
+    </div>
+
+    {% if sessions %}
+    <div class="card p-4 shadow-sm">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Role</th>
+                    <th>Type</th>
+                    <th>Difficulty</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in sessions %}
+                <tr>
+                    <td>{{ s.get_role_display }}</td>
+                    <td>{{ s.get_interview_type_display }}</td>
+                    <td>{{ s.get_difficulty_display }}</td>
+                    <td>
+                        {% if s.is_completed %}
+                            <span class="badge bg-success">Completed</span>
+                        {% else %}
+                            <span class="badge bg-warning">In Progress</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ s.created_at|date:"M d, Y" }}</td>
+                    <td><a href="{% url 'ai_features:mock_interview_session' s.id %}" class="btn btn-sm btn-outline-primary">View</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="card text-center p-5">
+        <i class="bi bi-mic display-1 text-muted"></i>
+        <h3>No interview history.</h3>
+        <p class="text-muted">Practice makes perfect! Start your first mock interview.</p>
+        <a href="{% url 'ai_features:mock_interview_start' %}" class="btn btn-primary mt-3">Start Interview</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

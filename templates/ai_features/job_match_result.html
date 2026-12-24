@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card p-4 col-md-8 mx-auto">
+        <h2 class="mb-4">Match Result: {{ result.match_percentage }}%</h2>
+        <p><strong>Matching Skills:</strong> {{ result.matching_skills }}</p>
+        <p><strong>Recommendations:</strong> {{ result.recommendations }}</p>
+        <a href="{% url 'ai_features:job_matcher' %}" class="btn btn-primary">Try Another</a>
+    </div>
+</div>
+{% endblock %}

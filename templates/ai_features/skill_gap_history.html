@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Skill Gap Analysis History</h2>
+    <div class="card p-4 shadow-sm">
+        <table class="table table-hover mt-3">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Role</th>
+                    <th>Match %</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for analysis in analyses %}
+                <tr>
+                    <td>{{ analysis.created_at|date:"M d, Y" }}</td>
+                    <td>{{ analysis.target_role|title }}</td>
+                    <td>{{ analysis.match_percentage }}%</td>
+                    <td><a href="{% url 'ai_features:skill_gap_detail' analysis.id %}" class="btn btn-sm btn-primary">View</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

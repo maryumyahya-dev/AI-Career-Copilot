@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Copilot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --dark-green: #004D40;
+            --emerald-green: #008F55;
+            --bg-color: #F7FAF8;
+            --mint-green: #E0F2F1;
+            --text-color: #17252A;
+        }
+        body { background-color: var(--bg-color); color: var(--text-color); font-family: 'Segoe UI', sans-serif; }
+        
+        /* Sidebar Styling */
+        .sidebar {
+            width: 250px;
+            background-color: var(--dark-green);
+            color: white;
+            min-height: 100vh;
+            position: fixed;
+            padding: 20px;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        .sidebar a {
+            color: #B2DFDB;
+            text-decoration: none;
+            display: block;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: 0.3s;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background-color: var(--emerald-green);
+            color: white;
+        }
+        
+        .main-content { margin-left: 250px; padding: 20px; }
+        
+        /* Responsive Sidebar */
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.show { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+        }
+
+        .card { border: none; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); background: white; }
+        .btn-primary { background-color: var(--emerald-green); border-radius: 8px; border: none; }
+        .btn-primary:hover { background-color: #006c40; }
+        .form-control, .form-select { border-radius: 8px; border: 1px solid #ced4da; }
+        .form-control:focus, .form-select:focus { border-color: var(--emerald-green); box-shadow: 0 0 0 0.25rem rgba(0, 143, 85, 0.25); }
+    </style>
+</head>
+<body>
+
+{% if user.is_authenticated %}
+    <nav class="navbar navbar-dark bg-dark d-md-none p-2">
+        <button class="navbar-toggler" type="button" onclick="document.querySelector('.sidebar').classList.toggle('show')">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </nav>
+    <div class="sidebar">
+        <h4 class="text-white mb-4"><i class="bi bi-mortarboard-fill"></i> AI Career Copilot</h4>
+        {% url 'dashboard:dashboard' as dashboard_url %}
+        <a href="{{ dashboard_url }}" class="{% if request.path == dashboard_url %}active{% endif %}"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        
+        {% url 'ai_features:resume_analyzer' as resume_url %}
+        <a href="{{ resume_url }}" class="{% if request.path == resume_url %}active{% endif %}"><i class="bi bi-file-earmark-text"></i> Resume Analyzer</a>
+        
+        {% url 'ai_features:roadmap_generator' as roadmap_url %}
+        <a href="{{ roadmap_url }}" class="{% if request.path == roadmap_url %}active{% endif %}"><i class="bi bi-map"></i> Career Roadmap</a>
+        
+        {% url 'ai_features:skill_gap_analysis' as skill_url %}
+        <a href="{{ skill_url }}" class="{% if request.path == skill_url %}active{% endif %}"><i class="bi bi-graph-up"></i> Skill Gap Analysis</a>
+        
+        {% url 'ai_features:mock_interview_history' as interview_url %}
+        <a href="{{ interview_url }}" class="{% if request.path == interview_url %}active{% endif %}"><i class="bi bi-mic"></i> Mock Interview</a>
+        
+        {% url 'ai_features:job_matcher' as job_url %}
+        <a href="{{ job_url }}" class="{% if request.path == job_url %}active{% endif %}"><i class="bi bi-briefcase"></i> Job Matcher</a>
+        
+        <hr>
+        {% url 'accounts:profile' as profile_url %}
+        <a href="{{ profile_url }}" class="{% if request.path == profile_url %}active{% endif %}"><i class="bi bi-person"></i> Profile Settings</a>
+        <a href="{% url 'accounts:logout' %}"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+    <div class="main-content">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+{% else %}
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'index' %}" style="color: var(--dark-green);">AI Career Copilot</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
+                <a class="btn btn-primary text-white" href="{% url 'accounts:register' %}">Get Started</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-5">
+        {% block content_guest %}{% endblock %}
+    </div>
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

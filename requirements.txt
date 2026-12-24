@@ -1,0 +1,5 @@
+django
+google-genai
+python-dotenv
+pillow
+pypdf>=7.4.2

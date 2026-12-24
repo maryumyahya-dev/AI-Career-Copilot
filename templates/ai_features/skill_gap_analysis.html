@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card p-4 col-md-8 mx-auto shadow-sm">
+        <h2 class="mb-3 text-dark-green"><i class="bi bi-graph-up"></i> Skill Gap Analysis</h2>
+        <p class="text-muted">Compare your current skills with industry requirements for your target career.</p>
+        
+        <div class="mb-4">
+            <strong>Your Profile Skills:</strong>
+            <p class="text-secondary">{% if user.profile.skills %}{{ user.profile.skills }}{% else %}No skills added to your profile yet.{% endif %}</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary w-100">Analyze My Skills</button>
+        </form>
+        
+        <div class="mt-3 text-center">
+            <a href="{% url 'ai_features:skill_gap_history' %}" class="text-decoration-none text-emerald-green">View Analysis History</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card p-4 shadow-sm mb-4">
+        <h2 class="mb-4">Skill Gap Analysis for {{ analysis.target_role|title }}</h2>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <h4>Match Percentage</h4>
+                <div class="progress" style="height: 30px;">
+                    <div class="progress-bar bg-success" style="width: {{ analysis.match_percentage }}%">{{ analysis.match_percentage }}%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <h5>Matching Skills</h5>
+                {% for skill in analysis.matching_skills %}
+                <span class="badge bg-success me-1">{{ skill|title }}</span>
+                {% endfor %}
+            </div>
+            <div class="col-md-6">
+                <h5>Missing Skills</h5>
+                {% for skill, priority in analysis.missing_skills.items %}
+                <div class="alert alert-{% if priority == 'High' %}danger{% elif priority == 'Medium' %}warning{% else %}info{% endif %}">
+                    {{ skill|title }} - Priority: {{ priority }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <a href="{% url 'ai_features:skill_gap_analysis' %}" class="btn btn-primary">Run New Analysis</a>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Roadmap History</h2>
+    <div class="list-group mt-3">
+        {% for roadmap in roadmaps %}
+        <a href="{% url 'ai_features:roadmap_detail' roadmap.id %}" class="list-group-item list-group-item-action">
+            {{ roadmap.get_goal_display }} - Created on {{ roadmap.created_at|date:"M d, Y" }}
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
